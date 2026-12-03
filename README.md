@@ -2,7 +2,13 @@
 
 **A diff viewer built for reviewing coding-agent changes.**
 
+[![CI](https://github.com/natiixnt/AgentDiff/actions/workflows/ci.yml/badge.svg)](https://github.com/natiixnt/AgentDiff/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 AgentDiff helps you review AI-generated pull requests faster by turning raw line diffs into higher-level change intent: what changed, which files are connected, and where the risk is.
+
+[Redcon](https://github.com/natiixnt/redcon) budgets the repository context a coding agent reads. AgentDiff is the review step for the diff that agent writes.
 
 ## Hook
 
@@ -35,12 +41,12 @@ AgentDiff keeps the line-level patch, but adds semantic grouping and risk-first 
 
 ## Screenshots
 
-Placeholders for UI screenshots:
+Local UI for `examples/sample.diff` with `examples/sample_plan.json`:
 
-![Summary panel placeholder](docs/screenshots/summary-panel.png)
-![Grouped diff viewer placeholder](docs/screenshots/grouped-diff-viewer.png)
-![Risk sidebar placeholder](docs/screenshots/risk-sidebar.png)
-![Related files placeholder](docs/screenshots/related-files.png)
+![Summary panel with file counts, suggested review order, and plan drift](docs/screenshots/summary-panel.png)
+![Grouped diff viewer with the auth group expanded](docs/screenshots/grouped-diff-viewer.png)
+![Risk sidebar ordered by risk score](docs/screenshots/risk-sidebar.png)
+![Related files detected across the sample diff](docs/screenshots/related-files.png)
 
 ## Demo Example
 
@@ -73,7 +79,7 @@ What the demo highlights:
 ### From source
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/natiixnt/AgentDiff
 cd AgentDiff
 python3 -m venv .venv
 source .venv/bin/activate
@@ -188,12 +194,9 @@ AgentDiff is intentionally lightweight: Python stdlib backend + minimal static f
 
 ## Roadmap
 
-- Expand AST heuristics beyond current Python-focused strategy
-- Add inline risk explanations directly inside diff hunks
-- Add side-by-side and per-group filtering in UI
-- Add plugin-style detectors for language/framework-specific patterns
-- Add SARIF/CI output mode for automated review gates
-- Add richer rename/extraction confidence scoring
+- Expand AST heuristics beyond the current Python-only strategy
+- Add inline risk explanations inside diff hunks
+- Add richer rename and extraction confidence scoring
 
 ## Confidence Scale
 
@@ -262,6 +265,10 @@ Supported plugin output fields:
 - `risk_score_delta`: positive integer added to risk score
 
 Example plugin: `examples/plugins/todo_detector.py`
+
+## Related
+
+[Redcon](https://github.com/natiixnt/redcon) is the companion project for the context side of an agent change. It ranks files for a task, compresses them, and packs the result under a token budget (CLI, Python API, and MCP). Use it to decide what the agent should see, then use AgentDiff to review what the agent changed.
 
 ## License
 

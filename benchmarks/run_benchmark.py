@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from agentdiff.analyzer import analyze_diff
+from agentdiff.analyzer import analyze_diff  # noqa: E402
 
 
 def main() -> int:
